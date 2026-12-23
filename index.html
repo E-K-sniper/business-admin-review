@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مراجعة إدارة الأعمال (1) — Amr</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  html, body {
+    font-family: "Cairo", system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-app);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+  :root {
+    --bg-app: #f1f5f9;
+    --ink: #0f172a;
+  }
+  .app-sidebar {
+    background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+  }
+  .card-soft {
+    box-shadow: 0 10px 25px -12px rgba(15, 23, 42, 0.14);
+  }
+  .option-correct {
+    background-color: #dcfce7 !important;
+    border-color: #16a34a !important;
+    color: #14532d !important;
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25), 0 8px 20px -6px rgba(22, 163, 74, 0.35);
+  }
+  .option-wrong {
+    background-color: #fee2e2 !important;
+    border-color: #dc2626 !important;
+    color: #7f1d1d !important;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.25), 0 8px 20px -6px rgba(220, 38, 38, 0.35);
+  }
+  .essay-glow-full {
+    background-color: #f0fdf4;
+    border-color: #16a34a;
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.18);
+  }
+  .essay-glow-partial {
+    background-color: #fffbeb;
+    border-color: #d97706;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
+  }
+  .essay-glow-low {
+    background-color: #fef2f2;
+    border-color: #dc2626;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.18);
+  }
+  .fade-in {
+    animation: fadeIn 0.22s ease-out;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  .nav-item.active {
+    background: rgba(255,255,255,0.14);
+    color: #fff;
+  }
+</style>
+</head>
+<body class="min-h-screen">
+
+<div class="flex min-h-screen">
+  <!-- الشريط الجانبي -->
+  <aside class="app-sidebar hidden md:flex flex-col w-64 shrink-0 text-slate-200 sticky top-0 h-screen">
+    <div class="p-6 border-b border-white/10">
+      <div class="text-xl font-black text-white">مراجعة إدارة الأعمال</div>
+      <div class="text-xs text-slate-400 mt-1">الفرقة الأولى — الفرقة الأولى</div>
+    </div>
+    <nav class="p-4 space-y-1.5 flex-1">
+      <button type="button" onclick="navigateApp('dashboard')" data-nav="dashboard" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-slate-200 hover:bg-white/10 transition text-right">
+        <span>لوحة التحكم</span>
+      </button>
+      <button type="button" onclick="navigateApp('setup')" data-nav="setup" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-slate-200 hover:bg-white/10 transition text-right">
+        <span>إعداد اختبار جديد</span>
+      </button>
+      <button type="button" onclick="navigateApp('history')" data-nav="history" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-slate-200 hover:bg-white/10 transition text-right">
+        <span>سجل المحاولات</span>
+      </button>
+      <button type="button" onclick="navigateApp('summary')" data-nav="summary" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-slate-200 hover:bg-white/10 transition text-right">
+        <span>بنك الأسئلة والملخص</span>
+      </button>
+    </nav>
+    <div class="p-4 border-t border-white/10 space-y-3">
+      <button type="button" onclick="downloadOfflineApp()" class="w-full flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold px-4 py-3 rounded-xl shadow transition">
+        <span>تحميل البرنامج (HTML)</span>
+      </button>
+      <div class="bg-white/10 rounded-2xl p-4 text-xs text-slate-200 space-y-1">
+        <div class="font-extrabold text-amber-300">صاحب المحتوى: Amr</div>
+        <div class="text-slate-300 leading-relaxed">تقييم ذكي للمقالي بالفهم والمرادفات مع إمكانية التعديل اليدوي للدرجة.</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- المحتوى -->
+  <div class="flex-1 min-w-0">
+    <!-- شريط تنقل سفلي للموبايل -->
+    <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-slate-900 text-white flex justify-around py-2 no-scrollbar overflow-x-auto">
+      <button onclick="navigateApp('dashboard')" data-nav="dashboard" class="nav-item px-3 py-2 text-xs font-extrabold">الرئيسية</button>
+      <button onclick="navigateApp('setup')" data-nav="setup" class="nav-item px-3 py-2 text-xs font-extrabold">اختبار</button>
+      <button onclick="navigateApp('history')" data-nav="history" class="nav-item px-3 py-2 text-xs font-extrabold">السجل</button>
+      <button onclick="navigateApp('summary')" data-nav="summary" class="nav-item px-3 py-2 text-xs font-extrabold">الملخص</button>
+    </nav>
+
+    <main class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 pb-24 md:pb-10 space-y-6">
+
+      <!-- 1) لوحة التحكم -->
+      <section id="view-dashboard" class="fade-in space-y-6">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 card-soft border border-slate-200/70 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+          <div class="space-y-2">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-extrabold">
+              <span>الفرقة الأولى — إدارة أعمال</span>
+              <span>•</span>
+              <span>صاحب المحتوى: Amr</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">مراجعة إدارة الأعمال (1) — برنامج الاختبار والتقييم</h1>
+            <p class="text-slate-600 text-sm sm:text-base max-w-2xl leading-relaxed">
+              تدرب على أسئلة اختر (بابل شيت) والأسئلة المقالية من الملزمة مع إضاءة خضراء للصح وحمراء للغلط، وتقييم ذكي يقبل الفهم والمرادفات، وتقرير نهائي يوضح درجتك بدقة.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3 shrink-0">
+            <button type="button" onclick="navigateApp('setup')" class="bg-blue-700 hover:bg-blue-800 text-white font-extrabold px-6 py-3.5 rounded-2xl shadow transition">
+              ابدأ اختبارًا الآن
+            </button>
+            <button type="button" onclick="navigateApp('summary')" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-5 py-3.5 rounded-2xl transition">
+              الملخص السريع
+            </button>
+          </div>
+        </div>
+
+        <!-- بطاقات الإحصائيات -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white rounded-2xl p-5 card-soft border border-slate-200/70">
+            <div class="text-xs font-bold text-slate-500">عدد المحاولات</div>
+            <div id="statAttempts" class="text-3xl font-extrabold text-slate-900 mt-1">0</div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 card-soft border border-slate-200/70">
+            <div class="text-xs font-bold text-slate-500">أعلى درجة</div>
+            <div id="statBest" class="text-3xl font-extrabold text-emerald-700 mt-1">—</div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 card-soft border border-slate-200/70">
+            <div class="text-xs font-bold text-slate-500">متوسط الأداء</div>
+            <div id="statAvg" class="text-3xl font-extrabold text-blue-700 mt-1">—</div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 card-soft border border-slate-200/70">
+            <div class="text-xs font-bold text-slate-500">المحاور المتقنة</div>
+            <div id="statMastered" class="text-3xl font-extrabold text-amber-600 mt-1">0 / 10</div>
+          </div>
+        </div>
+
+        <!-- المحاور العشرة -->
+        <div class="bg-white rounded-3xl p-6 card-soft border border-slate-200/70 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-lg font-extrabold text-slate-900">محاور الملزمة (10 فصول)</h2>
+            <span class="text-xs font-bold text-slate-500">صاحب المحتوى: Amr</span>
+          </div>
+          <div id="chaptersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- 2) إعداد الاختبار -->
+      <section id="view-setup" class="hidden fade-in">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 card-soft border border-slate-200/70 space-y-6">
+          <div>
+            <h2 class="text-2xl font-extrabold text-slate-900">إعداد اختبار جديد</h2>
+            <p class="text-sm text-slate-500 mt-1">اختر نوع الأسئلة والمحور وعدد الأسئلة ثم ابدأ.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="space-y-2">
+              <label class="block text-sm font-bold text-slate-700">نوع الأسئلة</label>
+              <select id="setupType" onchange="updateAvailableCount()" class="w-full rounded-2xl border border-slate-300 px-4 py-3 text-sm font-bold bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="all">الكل (اختر + مقالي)</option>
+                <option value="mcq">اختر (بابل شيت) فقط</option>
+                <option value="essay">مقالي فقط</option>
+              </select>
+            </div>
+
+            <div class="space-y-2">
+              <label class="block text-sm font-bold text-slate-700">المحور الدراسي</label>
+              <select id="setupChapter" onchange="updateAvailableCount()" class="w-full rounded-2xl border border-slate-300 px-4 py-3 text-sm font-bold bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="all">جميع المحاور</option>
+              </select>
+            </div>
+
+            <div class="space-y-2">
+              <label class="block text-sm font-bold text-slate-700">عدد الأسئلة <span id="availableHint" class="text-blue-700"></span></label>
+              <select id="setupCount" class="w-full rounded-2xl border border-slate-300 px-4 py-3 text-sm font-bold bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="5">5 أسئلة</option>
+                <option value="10" selected>10 أسئلة</option>
+                <option value="15">15 سؤالًا</option>
+                <option value="all">كل الأسئلة المتاحة</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-slate-100">
+            <label class="inline-flex items-center gap-2.5 text-sm font-bold text-slate-700 cursor-pointer">
+              <input id="setupShuffle" type="checkbox" checked class="w-4 h-4 rounded accent-blue-700" />
+              <span>ترتيب عشوائي للأسئلة والاختيارات</span>
+            </label>
+            <button type="button" onclick="startQuiz()" class="bg-blue-700 hover:bg-blue-800 text-white font-extrabold px-8 py-3.5 rounded-2xl shadow transition">
+              بدء الاختبار
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3) الاختبار الجاري -->
+      <section id="view-quiz" class="hidden fade-in space-y-5">
+        <div class="bg-white rounded-2xl p-4 card-soft border border-slate-200/70">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-sm font-bold mb-2">
+            <span id="progressText" class="text-slate-800">السؤال 1 من 10</span>
+            <span id="pointsInfoText" class="text-blue-700">درجة السؤال: —</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div id="progressBar" class="h-full bg-blue-600 rounded-full transition-all duration-300" style="width: 10%"></div>
+          </div>
+        </div>
+
+        <div id="questionCard" class="bg-white rounded-3xl p-6 sm:p-8 card-soft border border-slate-200/70 space-y-5"></div>
+
+        <!-- لوحة أرقام الأسئلة -->
+        <div class="bg-white rounded-2xl p-4 card-soft border border-slate-200/70 space-y-3">
+          <div class="text-xs font-extrabold text-slate-500">التنقل السريع بين الأسئلة</div>
+          <div id="questionPalette" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <button type="button" onclick="prevQuestion()" id="btnPrev" class="bg-white hover:bg-slate-100 text-slate-800 font-bold px-5 py-3 rounded-2xl border border-slate-300 transition">
+            السابق
+          </button>
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" onclick="nextQuestion()" id="btnNext" class="bg-slate-800 hover:bg-slate-900 text-white font-bold px-6 py-3 rounded-2xl transition">
+              التالي
+            </button>
+            <button type="button" onclick="finishQuiz()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-6 py-3 rounded-2xl shadow transition">
+              إنهاء الاختبار وحساب الدرجة
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4) النتيجة والتقرير النهائي -->
+      <section id="view-result" class="hidden fade-in space-y-6">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 card-soft border border-slate-200/70 text-center space-y-4">
+          <div class="text-xs font-extrabold text-amber-700 bg-amber-50 border border-amber-200 inline-block px-4 py-1 rounded-full">
+            تقرير الاختبار — صاحب المحتوى: Amr
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">نتيجتك النهائية</h2>
+          <div id="finalScoreText" class="text-4xl sm:text-5xl font-extrabold text-blue-700">0 / 0</div>
+          <div id="finalGradeBadge" class="inline-block px-4 py-1.5 rounded-full text-sm font-extrabold bg-slate-100 text-slate-800">—</div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 text-right">
+            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/70">
+              <div class="text-xs font-bold text-slate-500">درجة اختر (بابل شيت)</div>
+              <div id="mcqBreakdown" class="text-lg font-extrabold text-slate-900 mt-1">—</div>
+            </div>
+            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/70">
+              <div class="text-xs font-bold text-slate-500">درجة المقالي</div>
+              <div id="essayBreakdown" class="text-lg font-extrabold text-slate-900 mt-1">—</div>
+            </div>
+            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/70">
+              <div class="text-xs font-bold text-slate-500">النسبة المئوية</div>
+              <div id="pctBreakdown" class="text-lg font-extrabold text-emerald-700 mt-1">—</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-3 pt-3">
+            <button type="button" onclick="retryMistakesOnly()" class="bg-rose-600 hover:bg-rose-700 text-white font-extrabold px-6 py-3 rounded-2xl transition">
+              إعادة الاختبار بالأخطاء فقط
+            </button>
+            <button type="button" onclick="navigateApp('setup')" class="bg-blue-700 hover:bg-blue-800 text-white font-extrabold px-6 py-3 rounded-2xl transition">
+              اختبار جديد
+            </button>
+            <button type="button" onclick="navigateApp('dashboard')" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-5 py-3 rounded-2xl transition">
+              لوحة التحكم
+            </button>
+          </div>
+        </div>
+
+        <div id="reviewList" class="space-y-4"></div>
+      </section>
+
+      <!-- 5) سجل المحاولات -->
+      <section id="view-history" class="hidden fade-in space-y-5">
+        <div class="bg-white rounded-3xl p-6 card-soft border border-slate-200/70 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-extrabold text-slate-900">سجل المحاولات</h2>
+            <p class="text-sm text-slate-500 mt-1">محفوظ محليًا على جهازك لمتابعة تقدمك.</p>
+          </div>
+          <button type="button" onclick="clearHistory()" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold px-4 py-2.5 rounded-xl text-sm transition">
+            مسح السجل
+          </button>
+        </div>
+        <div id="historyList" class="space-y-3"></div>
+      </section>
+
+      <!-- 6) بنك الأسئلة والملخص السريع -->
+      <section id="view-summary" class="hidden fade-in space-y-5">
+        <div class="bg-white rounded-3xl p-6 card-soft border border-slate-200/70 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 class="text-2xl font-extrabold text-slate-900">بنك الأسئلة والملخص السريع</h2>
+              <p class="text-sm text-slate-500 mt-1">مراجعة سريعة لأهم نقاط الملزمة قبل الامتحان.</p>
+            </div>
+            <input id="summarySearch" oninput="renderSummary()" type="search" placeholder="ابحث في الملخص (مثال: الرقابة، ماكس ويبر، القيادة)..." class="w-full sm:w-80 rounded-2xl border border-slate-300 px-4 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div id="summaryList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- فوتر البرنامج -->
+    <footer class="max-w-5xl w-full mx-auto px-4 sm:px-6 pt-8 pb-4 text-center text-xs text-slate-500 font-bold">
+      مراجعة إدارة الأعمال (1) — صاحب المحتوى: Amr • يعمل بدون إنترنت بعد التحميل
+    </footer>
+  </div>
+</div>
+
+<!-- نافذة التنبيه -->
+<div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden">
+  <div class="bg-slate-900 text-white text-sm font-bold px-5 py-3 rounded-2xl shadow-xl" id="toastText"></div>
+</div>
+
+<script>
+// =========================================================================
+// 0) الأصوات
+// =========================================================================
+const SoundFX = (() => {
+  let ctx = null;
+  function ac() {
+    if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+    if (ctx.state === "suspended") ctx.resume();
+    return ctx;
+  }
+  function play(src) {
+    try {
+      const a = new Audio(src);
+      a.volume = 0.7;
+      a.play().catch(() => {});
+    } catch {}
+  }
+  return {
+    correct() { play("sounds/correct.wav"); },
+    wrong() { play("sounds/wrong.wav"); }
+  };
+})();
+
+// =========================================================================
+// 1) البيانات: المحاور + بنك الأسئلة + الملخص
+// =========================================================================
+const CHAPTERS = [
+  "مفهوم الإدارة وأهميتها",
+  "التخطيط",
+  "التنظيم",
+  "التوجيه والقيادة",
+  "الرقابة",
+  "اتخاذ القرار",
+  "الاتصال الإداري",
+  "تحفيز العاملين",
+  "الإنتاج والعمليات",
+  "التسويق وإدارة المعلومات"
+];
+
+const QUESTION_BANK = [
+  // ===== المحور 1: مفهوم الإدارة وأهميتها =====
+  { id: "mcq1", type: "mcq", chapter: CHAPTERS[0], points: 1,
+    question: "ما هو التعريف الأدق لمفهوم الإدارة؟",
+    options: ["تنفيذ الأوامر فقط", "توجيه الجهود الجماعية لتحقيق أهداف مشتركة بكفاءة", "مجرد إصدار أوامر", "كتابة التقارير"],
+    answer: 1 },
+  { id: "mcq2", type: "mcq", chapter: CHAPTERS[0], points: 1,
+    question: "الهدف الأساسي من وجود الإدارة داخل أي منظمة هو:",
+    options: ["زيادة المصاريف", "تحقيق الأهداف بكفاءة وفعالية", "إغلاق المنشأة", "تقليل عدد العاملين فقط"],
+    answer: 1 },
+  { id: "mcq3", type: "mcq", chapter: CHAPTERS[0], points: 1,
+    question: "الكفاءة (Efficiency) تعني:",
+    options: ["استخدام أقل قدر من الموارد لتحقيق أكبر ناتج", "تحقيق الأهداف بغض النظر عن التكلفة", "تأخير القرارات", "إنتاج كمية ضخمة فقط"],
+    answer: 0 },
+  { id: "mcq4", type: "mcq", chapter: CHAPTERS[0], points: 1,
+    question: "الفعالية (Effectiveness) تعني:",
+    options: ["سرعة إنجاز العمل فقط", "تحقيق الأهداف المنشودة (Doing the right things)", "تقليل الرواتب", "تجنب المخاطرة"],
+    answer: 1 },
+  { id: "es1", type: "essay", chapter: CHAPTERS[0], points: 5,
+    question: "اشرح مفهوم الإدارة واذكر أهميتها للمؤسسة من وجهة نظرك.",
+    modelAnswer: "الإدارة هي عملية توجيه وتنسيق الموارد البشرية والمادية والمالية لتحقيق أهداف المؤسسة بكفاءة وفعالية. أهميتها: تحقيق الأهداف، زيادة الإنتاجية، اتخاذ القرارات الصحيحة، تنسيق الجهود، ومواكبة التطور.",
+    concepts: [
+      ["تعريف", ["هي", "عملية", "الإدارة هي", "مفهوم الإدارة"]],
+      ["توجيه", ["توجيه", "قيادة", "إدارة", "تنسيق"]],
+      ["تحقيق الأهداف", ["أهداف", "الهدف", "أهداف المؤسسة", "تحقيق الأهداف"]],
+      ["كفاءة", ["كفاءة", "بأقل", "اقل", "موارد", "بأقل تكلفة", "اقل تكلفة"]],
+      ["فعالية", ["فعالية", "بأعلى", "فعاله", "فعلية"]]
+    ] },
+
+  // ===== المحور 2: التخطيط =====
+  { id: "mcq5", type: "mcq", chapter: CHAPTERS[1], points: 1,
+    question: "التخطيط هو:",
+    options: ["أول وظائف الإدارة", "آخر وظائف الإدارة", "وظيفة ثانوية", "لا علاقة له بالإدارة"],
+    answer: 0 },
+  { id: "mcq6", type: "mcq", chapter: CHAPTERS[1], points: 1,
+    question: "من أنواع التخطيط حسب المدى الزمني:",
+    options: ["التخطيط الاستراتيجي والقصير المدى", "التخطيط الشفهي فقط", "التخطيط العشوائي", "لا يوجد تصنيف"],
+    answer: 0 },
+  { id: "mcq7", type: "mcq", chapter: CHAPTERS[1], points: 1,
+    question: "الخطة الاستراتيجية تمتاز بأنها:",
+    options: ["قصيرة المدى وسريعة", "طويلة المدى وشاملة لاتجاه المؤسسة العام", "تخص يومًا واحدًا فقط", "لا تحتاج موارد"],
+    answer: 1 },
+  { id: "mcq8", type: "mcq", chapter: CHAPTERS[1], points: 1,
+    question: "عناصر الخطة الأساسية تشمل كل ما يلي ما عدا:",
+    options: ["الأهداف", "الخطوات والإجراءات", "الميزانية والموارد", "مصير العاملين"],
+    answer: 3 },
+  { id: "es2", type: "essay", chapter: CHAPTERS[1], points: 5,
+    question: "اشرح خطوات عملية التخطيط وأهميته للمؤسسة.",
+    modelAnswer: "خطوات التخطيط: تحديد الأهداف، جمع المعلومات وتحليل البيئة، وضع البدائل، اختيار البديل الأمثل، تنفيذ الخطة ومتابعتها. أهميته: رسم الاتجاه، تقليل المخاطر، زيادة الكفاءة، منع الأخطاء المستقبلية.",
+    concepts: [
+      ["تحديد الأهداف", ["الأهداف", "الهدف", "تحديد الأهداف", "تحديد الهدف"]],
+      ["تحليل البيئة", ["البيئة", "تحليل", "معلومات", "جمع المعلومات"]],
+      ["البدائل", ["بدائل", "بديل", "وضع البدائل", "خيارات"]],
+      ["الاختيار", ["اختيار", "الاختيار الأمثل", "اختيار البديل", "اتخاذ القرار"]],
+      ["المتابعة", ["متابعة", "تنفيذ", "تقييم", "مراجعة"]]
+    ] },
+
+  // ===== المحور 3: التنظيم =====
+  { id: "mcq9", type: "mcq", chapter: CHAPTERS[2], points: 1,
+    question: "التنظيم في الإدارة يعني:",
+    options: ["بناء الهيكل وتحقيق التكامل بين الأجزاء", "توقيع العقود فقط", "إعداد القهوة", "حفظ الملفات"],
+    answer: 0 },
+  { id: "mcq10", type: "mcq", chapter: CHAPTERS[2], points: 1,
+    question: "الهيكل التنظيمي الهرمي يتميز بـ:",
+    options: ["مستويات متعددة من الأعلى للأسفل", "عدم وجود مدير", "فوضى تامة", "اتصالات أفقية فقط"],
+    answer: 0 },
+  { id: "mcq11", type: "mcq", chapter: CHAPTERS[2], points: 1,
+    question: "اللامركزية تعني:",
+    options: ["تركز كل الصلاحيات في قمة الهرم", "توزيع الصلاحيات على المستويات الدنيا", "إلغاء الإدارة", "زيادة الورقية"],
+    answer: 1 },
+  { id: "mcq12", type: "mcq", chapter: CHAPTERS[2], points: 1,
+    question: "نطاق الإشراف (Span of Control) يشير إلى:",
+    options: ["عدد المرؤوسين الذين يشرف عليهم المدير", "عدد المباني", "عدد السيارات", "عدد ساعات العمل"],
+    answer: 0 },
+  { id: "es3", type: "essay", chapter: CHAPTERS[2], points: 5,
+    question: "اشرح مفهوم التنظيم وأهميته، واذكر أنواع الهياكل التنظيمية.",
+    modelAnswer: "التنظيم هو تحديد الأعمال وتوزيعها وتجميعها وبناء الهيكل الذي يحقق الأهداف بكفاءة. أهميته: تحديد المسؤوليات، تجنب التعارض، رفع الكفاءة، تسهيل التنسيق. الأنواع: هرمي، لامركزي، مصفوفي، افتراضي.",
+    concepts: [
+      ["تعريف", ["التنظيم", "هي", "عملية", "مفهوم"]],
+      ["الهيكل", ["هيكل", "الهيكل التنظيمي", "بناء الهيكل", "تنظيمي"]],
+      ["المسؤوليات", ["مسؤوليات", "المسؤولية", "تحديد المسؤوليات", "الصلاحيات"]],
+      ["التنسيق", ["تنسيق", "التنسيق", "تكامل", "ربط"]],
+      ["الأنواع", ["هرمي", "لامركزي", "انواع", "أنواع", "مصفوفي", "افتراضي"]]
+    ] },
+
+  // ===== المحور 4: التوجيه والقيادة =====
+  { id: "mcq13", type: "mcq", chapter: CHAPTERS[3], points: 1,
+    question: "القيادة (Leadership) تختلف عن الإدارة في أنها:",
+    options: ["تؤثر في العاملين وتحفزهم نحو تحقيق الأهداف", "تقتصر على إصدار الأوامر", "تتعلق بالأوراق فقط", "لا تحتاج مهارات"],
+    answer: 0 },
+  { id: "mcq14", type: "mcq", chapter: CHAPTERS[3], points: 1,
+    question: "نمط القيادة الذي يتخذ القرارات بمشاركة المرؤوسين يسمى:",
+    options: ["الاستبدادي", "الديمقراطي", "الفوضوي", "المتساهل تمامًا"],
+    answer: 1 },
+  { id: "mcq15", type: "mcq", chapter: CHAPTERS[3], points: 1,
+    question: "القيادة الاستبدادية (الأوتوقراطية) تتسم بـ:",
+    options: ["مشاركة واسعة", "تمركز القرار في يد القائد", "غياب القائد", "قرارات عشوائية"],
+    answer: 1 },
+  { id: "mcq16", type: "mcq", chapter: CHAPTERS[3], points: 1,
+    question: "من صفات القائد الناجح:",
+    options: ["الثقة بالنفس والقدرة على اتخاذ القرار", "التردد الدائم", "إهمال المرؤوسين", "العصبية"],
+    answer: 0 },
+  { id: "es4", type: "essay", chapter: CHAPTERS[3], points: 5,
+    question: "قارن بين التوجيه والإشراف، واذكر أهم أنماط القيادة الإدارية.",
+    modelAnswer: "التوجيه يشمل الإشراف والتحفيز والاتصال لتوجيه الجهود نحو الأهداف، والإشراف عملية متابعة الأداء وتصحيح الانحراف. أنماط القيادة: الاستبدادي/الأوتوقراطي، الديمقراطي، الحر/اللبرالي، Situational.",
+    concepts: [
+      ["التوجيه", ["توجيه", "التوجيه", "إشراف", "الإشراف"]],
+      ["التحفيز", ["تحفيز", "الحافز", "تحفيز العاملين", "دافع"]],
+      ["الاتصال", ["اتصال", "الاتصال", "تواصل"]],
+      ["الاستبدادي", ["استبدادي", "أوتوقراطي", "الاستبدادية"]],
+      ["الديمقراطي", ["ديمقراطي", "الديمقراطية", "ديمقراطي/", "مشترك"]]
+    ] },
+
+  // ===== المحور 5: الرقابة =====
+  { id: "mcq17", type: "mcq", chapter: CHAPTERS[4], points: 1,
+    question: "الرقابة الإدارية هي:",
+    options: ["متابعة الأداء وقياسه وتصحيح الانحرافات", "عقاب العاملين", "إعداد التقارير فقط", "تغيير الهيكل"],
+    answer: 0 },
+  { id: "mcq18", type: "mcq", chapter: CHAPTERS[4], points: 1,
+    question: "خطوات عملية الرقابة بالترتيب:",
+    options: ["قياس الأداء، مقارنة بالمعايير، تحديد الانحرافات، تصحيحها", "تصحيح أولًا ثم القياس", "لا توجد خطوات", "المقارنة قبل القياس"],
+    answer: 0 },
+  { id: "mcq19", type: "mcq", chapter: CHAPTERS[4], points: 1,
+    question: "المعايير (Standards) في الرقابة هي:",
+    options: ["مستويات الأداء المطلوبة التي نقيس عليها", "رواتب العاملين", "مواعيد العمل", "عدد العاملين"],
+    answer: 0 },
+  { id: "mcq20", type: "mcq", chapter: CHAPTERS[4], points: 1,
+    question: "الرقابة المتزامنة (Concurrent) تعني:",
+    options: ["المراقبة أثناء تنفيذ العمل", "المراجعة بعد انتهاء العمل", "إلغاء الرقابة", "الرقابة السنوية فقط"],
+    answer: 0 },
+  { id: "es5", type: "essay", chapter: CHAPTERS[4], points: 5,
+    question: "اشرح معنى الرقابة وأهميتها، واذكر خطواتها وأنواعها.",
+    modelAnswer: "الرقابة هي عملية متابعة وتقييم الأداء وقياسه على المعايير وتصحيح الانحرافات. أهميتها: ضمان تحقيق الأهداف، اكتشاف الأخطاء مبكرًا، تحسين الأداء. الخطوات: وضع المعايير، قياس الأداء، المقارنة، تحديد الانحرافات، التصحيح. الأنواع: رقابة مسبقة/متزامنة/لاحقة، رقابة داخلية/خارجية.",
+    concepts: [
+      ["تعريف", ["رقابة", "الرقابة", "متابعة", "تقييم"]],
+      ["المعايير", ["معايير", "المعايير", "مستويات", "مستوى الأداء"]],
+      ["الانحرافات", ["انحرافات", "الانحراف", "انحراف", "تصحيح"]],
+      ["الخطوات", ["قياس", "مقارنة", "خطوات", "تصحيح"]],
+      ["الأنواع", ["أنواع", "مسبقة", "متزامنة", "لاحقة", "داخلية"]]
+    ] },
+
+  // ===== المحور 6: اتخاذ القرار =====
+  { id: "mcq21", type: "mcq", chapter: CHAPTERS[5], points: 1,
+    question: "اتخاذ القرار هو:",
+    options: ["اختيار البديل الأمثل من بين البدائل المتاحة", "تأجيل القرار", "عكس القرار", "نسخ قرارات الآخرين"],
+    answer: 0 },
+  { id: "mcq22", type: "mcq", chapter: CHAPTERS[5], points: 1,
+    question: "القرارات المبرمجة (Programmed) هي:",
+    options: ["قرارات روتينية متكررة يمكن وضع قواعد لها", "قرارات crises فقط", "قرارات فردية", "لا يمكن التنبؤ بها"],
+    answer: 0 },
+  { id: "mcq23", type: "mcq", chapter: CHAPTERS[5], points: 1,
+    question: "القرارات غير المبرمجة (Non-programmed) تتعلق بـ:",
+    options: ["المواقف الجديدة وغير المتكررة", "المواقف الروتينية", "القرارات اليومية البسيطة", "قرارات إدارية عادية"],
+    answer: 0 },
+  { id: "mcq24", type: "mcq", chapter: CHAPTERS[5], points: 1,
+    question: "من خطوات اتخاذ القرار:",
+    options: ["تحديد المشكلة، جمع البيانات، وضع البدائل، الاختيار، التنفيذ", "الاختيار أولًا ثم تحديد المشكلة", "لا خطوات محددة", "التنفيذ قبل جمع البيانات"],
+    answer: 0 },
+  { id: "es6", type: "essay", chapter: CHAPTERS[5], points: 5,
+    question: "اشرح مفهوم اتخاذ القرار وأهميته، وميّز بين القرارات المبرمجة وغير المبرمجة.",
+    modelAnswer: "اتخاذ القرار هو اختيار البديل الأمثل لتحقيق الهدف من بين البدائل. أهميته: توجيه المؤسسة، حل المشكلات، استغلال الفرص. المبرمجة: روتينية متكررة لها قواعد (مخزون، إجازات). غير المبرمجة: مواقف جديدة غير متكررة تتطلب حكمًا إبداعيًا (توسع، أزمة).",
+    concepts: [
+      ["تعريف", ["اتخاذ القرار", "قرار", "القرار", "اختيار البديل"]],
+      ["البدائل", ["بدائل", "البدائل", "اختيار", "خيار"]],
+      ["مبرمجة", ["مبرمجة", "روتينية", "متكررة", "قواعد"]],
+      ["غير مبرمجة", ["غير مبرمجة", "جديدة", "غير متكررة", "حكم"]],
+      ["الأهمية", ["أهمية", "مهمة", "أساسي", "حل المشكلات"]]
+    ] },
+
+  // ===== المحور 7: الاتصال الإداري =====
+  { id: "mcq25", type: "mcq", chapter: CHAPTERS[6], points: 1,
+    question: "الاتصال الإداري هو:",
+    options: ["تبادل المعلومات والأفكار بين الأفراد والجماعات داخل المؤسسة", "مراسلة الأصدقاء", "الحديث في السوشيال ميديا", "كتابة مذكرات شخصية"],
+    answer: 0 },
+  { id: "mcq26", type: "mcq", chapter: CHAPTERS[6], points: 1,
+    question: "الاتصال الهابط (Downward) يعني:",
+    options: ["تدفق المعلومات من الإدارة العليا إلى المرؤوسين", "من المرؤوسين إلى الإدارة", "بين الزملاء", "خارج المؤسسة"],
+    answer: 0 },
+  { id: "mcq27", type: "mcq", chapter: CHAPTERS[6], points: 1,
+    question: "العوائق التي تعيق الاتصال الفعال تشمل:",
+    options: ["التصفية والاختلاف في المعاني والتوقيت غير المناسب", "استخدام اللغة العربية", "وضوح الرسالة", "قنوات متعددة"],
+    answer: 0 },
+  { id: "mcq28", type: "mcq", chapter: CHAPTERS[6], points: 1,
+    question: "من قنوات الاتصال الرسمية:",
+    options: ["الخطابات الرسمية والتقارير والاجتماعات", "الدردشة الجانبية", "الإشاعات", "المكالمات الشخصية"],
+    answer: 0 },
+  { id: "es7", type: "essay", chapter: CHAPTERS[6], points: 5,
+    question: "اشرح مفهوم الاتصال الإداري وأهميته، واذكر اتجاهاته وأنواعه.",
+    modelAnswer: "الاتصال الإداري هو تبادل المعلومات والأفكار داخل المؤسسة. أهميته: التنسيق، اتخاذ القرار، التحفيز، منع سوء الفهم. الاتجاهات: هابط (للأسفل)، صاعد (للأعلى)، أفقي/جانبي. الأنواع: رسمي/غير رسمي، كتابي/شفهي/مرئي.",
+    concepts: [
+      ["تعريف", ["اتصال", "الاتصال", "معلومات", "أفكار", "تبادل"]],
+      ["الأهمية", ["أهمية", "تنسيق", "قرار", "تحفيز", "مهم"]],
+      ["هابط", ["هابط", "أسفل", "للأسفل", "عليا", "مرؤوسين"]],
+      ["صاعد", ["صاعد", "أعلى", "للأعلى", "تقارير"]],
+      ["الأنواع", ["رسمي", "غير رسمي", "كتابي", "شفهي", "أنواع"]]
+    ] },
+
+  // ===== المحور 8: تحفيز العاملين =====
+  { id: "mcq29", type: "mcq", chapter: CHAPTERS[7], points: 1,
+    question: "التحفيز (Motivation) يعني:",
+    options: ["دفع الأفراد لبذل أقصى جهد لتحقيق أهدافهم وأهداف المؤسسة", "إرهاق العاملين", "خفض الرواتب", "نقلهم لقسم آخر"],
+    answer: 0 },
+  { id: "mcq30", type: "mcq", chapter: CHAPTERS[7], points: 1,
+    question: "نظرية هرم الحاجات لماسلو تصنف الحاجات من:",
+    options: ["الأدنى للأعلى: فسيولوجية، أمان، اجتماعية، تقدير، تحقيق ذات", "الأعلى للأدنى", "حسب الراتب فقط", "حسب العمر فقط"],
+    answer: 0 },
+  { id: "mcq31", type: "mcq", chapter: CHAPTERS[7], points: 1,
+    question: "العوامل المحفزة المادية تشمل:",
+    options: ["الراتب والمكافآت والحوافز المالية", "كلمة الشكر فقط", "تزيين المكتب", "إجازات مرضية"],
+    answer: 0 },
+  { id: "mcq32", type: "mcq", chapter: CHAPTERS[7], points: 1,
+    question: "من الحوافز المعنوية:",
+    options: ["التقدير والاحترام وفرص الترقية", "زيادة ساعات العمل", "الغرامات", "خصم الراتب"],
+    answer: 0 },
+  { id: "es8", type: "essay", chapter: CHAPTERS[7], points: 5,
+    question: "اشرح مفهوم التحفيز وأهميته، واذكر نظرية ماسلو وأنواع الحوافز.",
+    modelAnswer: "التحفيز هو إثارة دوافع الأفراد لزيادة إنتاجيتهم وتحقيق الأهداف. أهميته: رفع الكفاءة، تقليل الدوران، تحسين الأداء. نظرية ماسلو: الهرم من الفسيولوجية → الأمان → الاجتماعية → التقدير → تحقيق الذات. الحوافز: مادية (رواتب، مكافآت) ومعنوية (تقدير، ترقية، تدريب).",
+    concepts: [
+      ["تعريف", ["تحفيز", "التحفيز", "دوافع", "دفع", "إثارة"]],
+      ["الأهمية", ["أهمية", "إنتاجية", "كفاءة", "أداء"]],
+      ["ماسلو", ["ماسلو", "هرم", "maslow", "هرمية", "حاجات"]],
+      ["مادية", ["مادية", "راتب", "مكافآت", "مالية", "حوافز مادية"]],
+      ["معنوية", ["معنوية", "تقدير", "احترام", "ترقية", "حوافز معنوية"]]
+    ] },
+
+  // ===== المحور 9: الإنتاج والعمليات =====
+  { id: "mcq33", type: "mcq", chapter: CHAPTERS[8], points: 1,
+    question: "الإنتاجية (Productivity) تقاس بـ:",
+    options: ["نسبة المخرجات إلى المدخلات", "عدد ساعات العمل فقط", "عدد العاملين", "مساحة المصنع"],
+    answer: 0 },
+  { id: "mcq34", type: "mcq", chapter: CHAPTERS[8], points: 1,
+    question: "دورة PDCA في إدارة الجودة تعني:",
+    options: ["Plan, Do, Check, Act — تخطيط، تنفيذ، فحص، تصحيح", "اقرأ، اكتب، احفظ، انسَ", "لا يوجد معنى", "اختصار عشوائي"],
+    answer: 0 },
+  { id: "mcq35", type: "mcq", chapter: CHAPTERS[8], points: 1,
+    question: "إدارة الجودة الشاملة (TQM) تهدف إلى:",
+    options: ["تحسين الجودة في كل جوانب العملية بشكل مستمر", "إنتاج كميات ضخمة بجودة رديئة", "تقليل عدد العمال", "إلغاء الفحص"],
+    answer: 0 },
+  { id: "mcq36", type: "mcq", chapter: CHAPTERS[8], points: 1,
+    question: "من عناصر النظام الإنتاجي:",
+    options: ["المدخلات، التحويل، المخرجات", "المدخلات فقط", "المخرجات فقط", "لا توجد عناصر"],
+    answer: 0 },
+  { id: "es9", type: "essay", chapter: CHAPTERS[8], points: 5,
+    question: "اشرح مفهوم الإنتاجية وأهميتها، واذكر طرق تحسينها.",
+    modelAnswer: "الإنتاجية هي العلاقة بين المخرجات (المنتج النهائي) والمدخلات (موارد). أهميتها: خفض التكلفة، زيادة الأرباح، رفع القدرة التنافسية. طرق التحسين: تطوير الآلات، تدريب العاملين، تحسين العمليات، إدارة الجودة الشاملة TQM، ودورة PDCA.",
+    concepts: [
+      ["تعريف", ["إنتاجية", "الإنتاجية", "مخرجات", "مدخلات", "علاقة"]],
+      ["الأهمية", ["أهمية", "تكلفة", "أرباح", "تنافسية", "خفض"]],
+      ["التحسين", ["تحسين", "تطوير", "رفع", "زيادة"]],
+      ["TQM", ["tqm", "جودة", "الجودة", "شاملة", "إدارة الجودة"]],
+      ["PDCA", ["pdca", "plan", "دورة", "فحص", "تصحيح"]]
+    ] },
+
+  // ===== المحور 10: التسويق وإدارة المعلومات =====
+  { id: "mcq37", type: "mcq", chapter: CHAPTERS[9], points: 1,
+    question: "التسويق (Marketing) هو:",
+    options: ["عملية تخطيط وتنفيذ وتسعير وترويج وتوزيع الأفكار والسلع لتلبية احتياجات العملاء", "مجرد بيع المنتجات", "إعلان فقط", "تصوير المنتجات"],
+    answer: 0 },
+  { id: "mcq38", type: "mcq", chapter: CHAPTERS[9], points: 1,
+    question: "عناصر المزيج التسويقي (4Ps) هي:",
+    options: ["Product, Price, Place, Promotion", "Plan, Price, People, Profit", "Product, Pay, Print, Post", "Price, Place, Plan, Pack"],
+    answer: 0 },
+  { id: "mcq39", type: "mcq", chapter: CHAPTERS[9], points: 1,
+    question: "إدارة المعلومات هي:",
+    options: ["جمع ومعالجة وتخزين ونشر المعلومات لدعم اتخاذ القرار", "حذف الملفات", "كتابة الإيميلات", "شراء أجهزة"],
+    answer: 0 },
+  { id: "mcq40", type: "mcq", chapter: CHAPTERS[9], points: 1,
+    question: "المعلومات داخل المؤسسة تُعد:",
+    options: ["أصل استراتيجي مثل الموارد الأخرى", "شيء تافه", "عبء على المؤسسة", "لا قيمة لها"],
+    answer: 0 },
+  { id: "es10", type: "essay", chapter: CHAPTERS[9], points: 5,
+    question: "اشرح مفهوم التسويق ومزيج 4Ps، ودور المعلومات في اتخاذ القرار.",
+    modelAnswer: "التسويق هو عملية تلبية احتياجات العملاء عبر المزيج التسويقي 4Ps: المنتج، السعر، المكان/التوزيع، الترويج. المعلومات مورد استراتيجي: جمعها وتحليلها يدعم التخطيط واتخاذ القرار الصحيح ويمنح ميزة تنافسية.",
+    concepts: [
+      ["تسويق", ["تسويق", "التسويق", "سوق", "عملاء", "احتياجات"]],
+      ["4Ps", ["4ps", "product", "price", "place", "promotion", "منتج", "سعر", "ترويج", "توزيع"]],
+      ["معلومات", ["معلومات", "المعلومات", "بيانات", "بيانات"]],
+      ["قرار", ["قرار", "اتخاذ", "القرار", "دعم"]],
+      ["تنافسية", ["تنافسية", "ميزة", "استراتيجي", "ميزة تنافسية"]]
+    ] }
+];
+
+const SUMMARY_NOTES = [
+  { chapter: CHAPTERS[0], title: "مفهوم الإدارة", body: "الإدارة = توجيه الموارد البشرية والمادية لتحقيق الأهداف بكفاءة (أقل تكلفة) وفعالية (تحقيق الهدف الصحيح)." },
+  { chapter: CHAPTERS[1], title: "التخطيط", body: "أول وظائف الإدارة. خطواته: تحديد الأهداف ← تحليل البيئة ← وضع البدائل ← الاختيار ← التنفيذ والمتابعة. يشمل استراتيجي (طويل المدى) وتشغيلي (قصير المدى)." },
+  { chapter: CHAPTERS[1], title: "عناصر الخطة", body: "الأهداف + الإجراءات + الموارد + الجدول الزمني + مؤشرات القياس." },
+  { chapter: CHAPTERS[2], title: "التنظيم", body: "بناء الهيكل وتوزيع الأعمال والصلاحيات. أنواع الهياكل: هرمي، لامركزي، مصفوفي، افتراضي. مفهوم نطاق الإشراف." },
+  { chapter: CHAPTERS[3], title: "القيادة", body: "الأنماط: استبدادي (الأوتوقراطي)، ديمقراطي، حر (اللبرالي). صفات القائد: ثقة، قرار، تحفيز، رؤية." },
+  { chapter: CHAPTERS[3], title: "التوجيه", body: "الإشراف + التحفيز + الاتصال لتوجيه الجهود نحو الأهداف." },
+  { chapter: CHAPTERS[4], title: "الرقابة", body: "معايير ← قياس ← مقارنة ← تحديد انحرافات ← تصحيح. أنواعها: مسبقة، متزامنة، لاحقة." },
+  { chapter: CHAPTERS[5], title: "اتخاذ القرار", body: "مراحل: تحديد المشكلة ← جمع البيانات ← بدائل ← اختيار ← تنفيذ ← تقييم. مبرمجة (روتينية) وغير مبرمجة (جديدة)." },
+  { chapter: CHAPTERS[6], title: "الاتصال", body: "تبادل المعلومات داخل المؤسسة. الاتجاهات: هابط، صاعد، أفقي. العوائق: التصفية، اختلاف المعاني، ضوضاء." },
+  { chapter: CHAPTERS[7], title: "التحفيز وماسلو", body: "هرم ماسلو: فسيولوجية ← أمان ← اجتماعية ← تقدير ← تحقيق ذات. حوافز مادية ومعنوية." },
+  { chapter: CHAPTERS[8], title: "الإنتاجية والجودة", body: "الإنتاجية = مخرجات/مدخلات. TQM = إدارة الجودة الشاملة. PDCA = تخطيط-تنفيذ-فحص-تصحيح." },
+  { chapter: CHAPTERS[9], title: "التسويق والمعلومات", body: "4Ps: منتج، سعر، مكان، ترويج. المعلومات أصل استراتيجي يدعم القرار." }
+];
+
+// =========================================================================
+// 2) الحالة والأدوات المساعدة
+// =========================================================================
+const state = {
+  questions: [],
+  responses: {},
+  currentIndex: 0,
+  lastResult: null
+};
+
+function $(id) { return document.getElementById(id); }
+
+function showToast(msg) {
+  const t = $("toast");
+  $("toastText").textContent = msg;
+  t.classList.remove("hidden");
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.add("hidden"), 2600);
+}
+
+function normalizeArabic(str) {
+  return (str || "")
+    .toLowerCase()
+    .replace(/[أإآ]/g, "ا")
+    .replace(/ة/g, "ه")
+    .replace(/[\u064B-\u0652\u0640]/g, "")
+    .replace(/[\u0660-\u0669]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function loadHistory() {
+  try { return JSON.parse(localStorage.getItem("bizAttempts") || "[]"); }
+  catch { return []; }
+}
+function saveAttempt(item) {
+  const h = loadHistory();
+  h.unshift(item);
+  localStorage.setItem("bizAttempts", JSON.stringify(h.slice(0, 100)));
+}
+function clearHistory() {
+  if (confirm("هل أنت متأكد من مسح سجل المحاولات؟")) {
+    localStorage.removeItem("bizAttempts");
+    renderHistory();
+    renderDashboard();
+    showToast("تم مسح السجل.");
+  }
+}
+
+// =========================================================================
+// 3) التنقل
+// =========================================================================
+function navigateApp(view) {
+  ["dashboard", "setup", "quiz", "result", "history", "summary"].forEach(v => {
+    $("view-" + v).classList.toggle("hidden", v !== view);
+  });
+  document.querySelectorAll("[data-nav]").forEach(b => {
+    b.classList.toggle("active", b.dataset.nav === view);
+  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (view === "dashboard") renderDashboard();
+  if (view === "history") renderHistory();
+  if (view === "summary") renderSummary();
+}
+
+// =========================================================================
+// 4) إعداد الاختبار وبدءه
+// =========================================================================
+function populateSetupChapters() {
+  const sel = $("setupChapter");
+  CHAPTERS.forEach(ch => {
+    const o = document.createElement("option");
+    o.value = ch;
+    o.textContent = ch;
+    sel.appendChild(o);
+  });
+}
+
+function updateAvailableCount() {
+  const type = $("setupType").value;
+  const ch = $("setupChapter").value;
+  let pool = QUESTION_BANK.filter(q => {
+    if (type !== "all" && q.type !== type) return false;
+    if (ch !== "all" && q.chapter !== ch) return false;
+    return true;
+  });
+  $("availableHint").textContent = `(متاح: ${pool.length})`;
+  const countSel = $("setupCount");
+  [...countSel.options].forEach(o => {
+    if (o.value !== "all" && Number(o.value) > pool.length && pool.length > 0) o.disabled = true;
+    else o.disabled = false;
+  });
+  if (![...countSel.options].some(o => !o.disabled && o.selected)) {
+    const best = [...countSel.options].filter(o => !o.disabled).pop();
+    if (best) countSel.value = best.value;
+  }
+}
+
+function startQuiz(presetQuestions) {
+  let pool;
+  if (presetQuestions) {
+    pool = presetQuestions.slice();
+  } else {
+    const type = $("setupType").value;
+    const ch = $("setupChapter").value;
+    const count = $("setupCount").value;
+    pool = QUESTION_BANK.filter(q => {
+      if (type !== "all" && q.type !== type) return false;
+      if (ch !== "all" && q.chapter !== ch) return false;
+      return true;
+    });
+    if (!pool.length) { showToast("لا توجد أسئلة مطابقة للخيارات."); return; }
+    if ($("setupShuffle").checked) pool = shuffle(pool);
+    if (count !== "all") pool = pool.slice(0, Math.min(Number(count), pool.length));
+    else pool = pool.slice(0, Math.min(pool.length, 60));
+  }
+  if (!pool.length) { showToast("لا توجد أسئلة."); return; }
+
+  state.questions = pool;
+  state.responses = {};
+  state.currentIndex = 0;
+  state.lastResult = null;
+  navigateApp("quiz");
+  renderQuestion();
+  renderPalette();
+}
+
+// =========================================================================
+// 5) عرض السؤال والإجابة
+// =========================================================================
+function renderQuestion() {
+  const q = state.questions[state.currentIndex];
+  const resp = state.responses[q.id];
+  const total = state.questions.length;
+
+  $("progressText").textContent = `السؤال ${state.currentIndex + 1} من ${total}`;
+  $("pointsInfoText").textContent = `درجة السؤال: ${q.points}`;
+  $("progressBar").style.width = `${Math.round(((state.currentIndex + 1) / total) * 100)}%`;
+  $("btnPrev").disabled = state.currentIndex === 0;
+  $("btnPrev").classList.toggle("opacity-40", state.currentIndex === 0);
+
+  const badge = q.type === "mcq"
+    ? `<span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-blue-50 text-blue-700 border border-blue-200">اختر (بابل شيت)</span>`
+    : `<span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-amber-50 text-amber-700 border border-amber-200">سؤال مقالي</span>`;
+
+  let bodyHtml = "";
+  if (q.type === "mcq") {
+    const opts = q.options.map((opt, i) => {
+      let cls = "border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300";
+      if (resp && resp.selectedOption !== undefined) {
+        if (i === q.answer) cls = "option-correct";
+        else if (i === resp.selectedOption) cls = "option-wrong";
+        else cls = "border-slate-200 bg-slate-50 opacity-60";
+      }
+      const icon = resp && i === resp.selectedOption
+        ? (i === q.answer ? " ✓" : " ✗") : "";
+      return `<button type="button" onclick="selectMcqOption('${q.id}', ${i})" ${resp ? "disabled" : ""}
+        class="w-full text-right px-4 py-3.5 rounded-2xl border-2 font-bold text-sm transition ${cls}">
+        <span class="ml-2">${String.fromCharCode(1571 + i)}.</span>${opt}${icon}
+      </button>`;
+    }).join("");
+    bodyHtml = `<div class="space-y-2.5">${opts}</div>`;
+  } else {
+    const val = resp?.essayText || "";
+    bodyHtml = `
+      <div class="space-y-2">
+        <textarea id="essayInput" rows="5" placeholder="اكتب إجابتك هنا..."
+          class="w-full rounded-2xl border border-slate-300 px-4 py-3 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 bg-slate-50">${val}</textarea>
+        <div class="text-xs text-slate-500 font-bold">الإجابة النموذجية: ${q.modelAnswer}</div>
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="button" onclick="evaluateCurrentEssay()" class="bg-blue-700 hover:bg-blue-800 text-white font-extrabold px-5 py-2.5 rounded-xl text-sm transition">
+            تقييم الإجابة بالفهم
+          </button>
+          <button type="button" onclick="overrideEssayFull()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-5 py-2.5 rounded-xl text-sm transition">
+            إجابتي صح بالفهم (درجة كاملة)
+          </button>
+        </div>
+        <div id="essayFeedbackBox"></div>
+      </div>
+    `;
+  }
+
+  $("questionCard").innerHTML = `
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      ${badge}
+      <span class="text-xs font-bold text-slate-500">${q.chapter}</span>
+    </div>
+    <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-relaxed">${q.question}</h3>
+    ${bodyHtml}
+  `;
+
+  if (q.type === "essay" && resp?.essayEval) {
+    renderEssayFeedback(q, resp);
+  }
+}
+
+function selectMcqOption(qId, optionIdx) {
+  const q = QUESTION_BANK.find(x => x.id === qId);
+  const isCorrect = optionIdx === q.answer;
+  state.responses[qId] = {
+    selectedOption: optionIdx,
+    isCorrect,
+    earnedPoints: isCorrect ? q.points : 0
+  };
+  if (isCorrect) SoundFX.correct(); else SoundFX.wrong();
+  renderQuestion();
+  renderPalette();
+}
+
+// =========================================================================
+// 6) تقييم المقالي
+// =========================================================================
+function evaluateEssayByConcepts(q, text) {
+  const norm = normalizeArabic(text);
+  const hits = [];
+  const misses = [];
+  q.concepts.forEach(([label, keywords]) => {
+    const found = keywords.some(k => norm.includes(normalizeArabic(k)));
+    if (found) hits.push(label); else misses.push(label);
+  });
+  const ratio = hits.length / q.concepts.length;
+  const earned = Math.round(ratio * q.points * 10) / 10;
+  // حد أدنى إذا كتب إجابة ذات معنى لكن بدون مفاهيم
+  return { earnedPoints: earned, hits, misses, ratio };
+}
+
+function evaluateCurrentEssay() {
+  const q = state.questions[state.currentIndex];
+  const input = document.getElementById("essayInput");
+  const text = (input ? input.value : "").trim();
+  if (!text) {
+    showToast("اكتب إجابتك أولًا ليتم تقييمها.");
+    return;
+  }
+  const ev = evaluateEssayByConcepts(q, text);
+  state.responses[q.id] = {
+    essayText: text,
+    essayEval: ev,
+    earnedPoints: ev.earnedPoints,
+    isCorrect: ev.earnedPoints >= q.points * 0.6,
+    manualOverride: false
+  };
+  if (ev.earnedPoints >= q.points * 0.6) SoundFX.correct(); else SoundFX.wrong();
+  renderEssayFeedback(q, state.responses[q.id]);
+  renderPalette();
+  showToast(`التقييم: ${ev.earnedPoints} من ${q.points}`);
+}
+
+function overrideEssayFull() {
+  const q = state.questions[state.currentIndex];
+  const input = document.getElementById("essayInput");
+  const text = (input ? input.value : state.responses[q.id]?.essayText || "").trim();
+  const ev = {
+    earnedPoints: q.points,
+    hits: q.concepts.map(g => g[0]),
+    misses: [],
+    ratio: 1
+  };
+  state.responses[q.id] = {
+    essayText: text,
+    essayEval: ev,
+    earnedPoints: q.points,
+    isCorrect: true,
+    manualOverride: true
+  };
+  SoundFX.correct();
+  renderEssayFeedback(q, state.responses[q.id]);
+  renderPalette();
+  showToast(`تم احتساب الدرجة الكاملة (${q.points} من ${q.points})`);
+}
+
+function renderEssayFeedback(q, resp) {
+  const box = document.getElementById("essayFeedbackBox");
+  if (!box) return;
+  const ev = resp.essayEval;
+  const glowCls = resp.earnedPoints >= q.points * 0.8
+    ? "essay-glow-full text-emerald-950"
+    : resp.earnedPoints >= q.points * 0.35
+      ? "essay-glow-partial text-amber-950"
+      : "essay-glow-low text-rose-950";
+
+  box.innerHTML = `
+    <div class="p-4 rounded-2xl border-2 ${glowCls} space-y-3 mt-2">
+      <div class="flex flex-wrap items-center justify-between gap-2 font-extrabold text-sm">
+        <span>الدرجة: ${resp.earnedPoints} من ${q.points}</span>
+        <label class="inline-flex items-center gap-2 text-xs">
+          <span>تعديل يدوي:</span>
+          <input type="number" min="0" max="${q.points}" value="${resp.earnedPoints}" onchange="overrideEssayManual(this.value)" class="w-20 rounded-lg border border-slate-300 bg-white px-2 py-1 text-slate-900 font-bold" />
+        </label>
+      </div>
+      <div class="text-sm leading-relaxed">
+        <span class="font-extrabold">الإجابة النموذجية:</span> ${q.modelAnswer}
+      </div>
+      <div class="flex flex-wrap gap-1.5">
+        ${ev.hits.map(h => `<span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-700 text-white">✓ ${h}</span>`).join("")}
+        ${ev.misses.map(m => `<span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-rose-700 text-white">✗ ${m}</span>`).join("")}
+      </div>
+    </div>
+  `;
+}
+
+function overrideEssayManual(val) {
+  const q = state.questions[state.currentIndex];
+  const score = Math.max(0, Math.min(q.points, Number(val) || 0));
+  const prev = state.responses[q.id] || { essayText: "", essayEval: { hits: [], misses: [] } };
+  prev.earnedPoints = score;
+  prev.isCorrect = score >= q.points * 0.6;
+  prev.manualOverride = true;
+  state.responses[q.id] = prev;
+  if (prev.isCorrect) SoundFX.correct(); else SoundFX.wrong();
+  renderEssayFeedback(q, prev);
+  renderPalette();
+  showToast(`تم تعديل الدرجة إلى ${score} من ${q.points}`);
+}
+
+function renderPalette() {
+  const el = $("questionPalette");
+  el.innerHTML = state.questions.map((q, idx) => {
+    const resp = state.responses[q.id];
+    let cls = "bg-slate-100 text-slate-700 border-slate-200";
+    if (resp) {
+      cls = resp.isCorrect
+        ? "bg-emerald-600 text-white border-emerald-700"
+        : "bg-rose-600 text-white border-rose-700";
+    }
+    if (idx === state.currentIndex) {
+      cls += " ring-2 ring-blue-600 ring-offset-1";
+    }
+    return `<button type="button" onclick="goToQuestion(${idx})" class="w-9 h-9 rounded-xl border text-xs font-extrabold transition ${cls}">${idx + 1}</button>`;
+  }).join("");
+}
+
+function goToQuestion(idx) {
+  state.currentIndex = idx;
+  renderQuestion();
+  renderPalette();
+}
+function prevQuestion() {
+  if (state.currentIndex > 0) goToQuestion(state.currentIndex - 1);
+}
+function nextQuestion() {
+  if (state.currentIndex < state.questions.length - 1) goToQuestion(state.currentIndex + 1);
+}
+
+// =========================================================================
+// 7) إنهاء الاختبار وحساب الدرجة النهائية والتقرير
+// =========================================================================
+function finishQuiz() {
+  let totalEarned = 0;
+  let totalPossible = 0;
+  let mcqEarned = 0, mcqPossible = 0;
+  let essayEarned = 0, essayPossible = 0;
+  const chapterScores = {};
+  const mistakes = [];
+
+  state.questions.forEach(q => {
+    const resp = state.responses[q.id];
+    const earned = resp ? Number(resp.earnedPoints || 0) : 0;
+    totalEarned += earned;
+    totalPossible += q.points;
+
+    if (!chapterScores[q.chapter]) chapterScores[q.chapter] = { earned: 0, total: 0 };
+    chapterScores[q.chapter].earned += earned;
+    chapterScores[q.chapter].total += q.points;
+
+    if (q.type === "mcq") {
+      mcqEarned += earned;
+      mcqPossible += q.points;
+    } else {
+      essayEarned += earned;
+      essayPossible += q.points;
+    }
+
+    if (!resp || !resp.isCorrect) {
+      mistakes.push(q);
+    }
+  });
+
+  const pct = totalPossible ? Math.round((totalEarned / totalPossible) * 100) : 0;
+  const grade = pct >= 85 ? "امتياز" : pct >= 75 ? "جيد جدًا" : pct >= 65 ? "جيد" : pct >= 50 ? "مقبول" : "يحتاج مراجعة";
+
+  state.lastResult = {
+    earned: Math.round(totalEarned * 10) / 10,
+    total: totalPossible,
+    pct,
+    grade,
+    mcqEarned,
+    mcqPossible,
+    essayEarned: Math.round(essayEarned * 10) / 10,
+    essayPossible,
+    mistakes
+  };
+
+  $("finalScoreText").textContent = `${state.lastResult.earned} / ${totalPossible}`;
+  $("finalGradeBadge").textContent = grade;
+  $("mcqBreakdown").textContent = mcqPossible ? `${mcqEarned} / ${mcqPossible}` : "—";
+  $("essayBreakdown").textContent = essayPossible ? `${state.lastResult.essayEarned} / ${essayPossible}` : "—";
+  $("pctBreakdown").textContent = `${pct}%`;
+
+  const masteredChapters = Object.values(chapterScores).filter(c => c.total > 0 && c.earned / c.total >= 0.7).length;
+  saveAttempt({
+    date: new Date().toLocaleString("ar-EG"),
+    earned: state.lastResult.earned,
+    total: totalPossible,
+    pct,
+    grade,
+    masteredChapters
+  });
+
+  if (pct >= 75) SoundFX.correct(); else if (pct > 0) SoundFX.wrong();
+  renderReviewList();
+  navigateApp("result");
+}
+
+function renderReviewList() {
+  const container = $("reviewList");
+  container.innerHTML = state.questions.map((q, idx) => {
+    const resp = state.responses[q.id];
+    const ok = resp?.isCorrect;
+    const borderCls = ok ? "border-emerald-400 bg-emerald-50/40" : "border-rose-400 bg-rose-50/40";
+    let detail = "";
+    if (q.type === "mcq") {
+      const yourAns = resp ? q.options[resp.selectedOption] : "لم تُجب";
+      detail = `<div class="text-xs text-slate-600">إجابتك: ${yourAns} — الصحيحة: ${q.options[q.answer]}</div>`;
+    } else {
+      detail = `<div class="text-xs text-slate-600 whitespace-pre-wrap">إجابتك: ${resp?.essayText || "لم تُجب"}</div>
+                <div class="text-xs text-slate-500">الإجابة النموذجية: ${q.modelAnswer}</div>`;
+    }
+    return `
+      <div class="bg-white rounded-2xl p-5 border-2 ${borderCls} space-y-2">
+        <div class="flex items-center justify-between text-xs font-extrabold">
+          <span class="text-slate-600">${q.type === "mcq" ? "اختر" : "مقالي"} — ${q.chapter}</span>
+          <span class="${ok ? "text-emerald-700" : "text-rose-700"}">${resp ? resp.earnedPoints : 0} / ${q.points}</span>
+        </div>
+        <div class="font-bold text-slate-900">${q.question}</div>
+        ${detail}
+      </div>
+    `;
+  }).join("");
+}
+
+function retryMistakesOnly() {
+  const mistakes = state.lastResult?.mistakes || [];
+  if (!mistakes.length) {
+    showToast("ممتاز! لم يكن لديك أخطاء في المحاولة الأخيرة.");
+    return;
+  }
+  startQuiz(mistakes);
+}
+
+// =========================================================================
+// 8) لوحة التحكم والسجل والملخص وتحميل النسخة المحلية
+// =========================================================================
+function renderDashboard() {
+  const history = loadHistory();
+  $("statAttempts").textContent = history.length;
+
+  if (history.length) {
+    const best = Math.max(...history.map(h => h.pct));
+    const avg = Math.round(history.reduce((s, h) => s + h.pct, 0) / history.length);
+    const latestMastered = history[0].masteredChapters || 0;
+    $("statBest").textContent = `${best}%`;
+    $("statAvg").textContent = `${avg}%`;
+    $("statMastered").textContent = `${latestMastered} / 10`;
+  } else {
+    $("statBest").textContent = "—";
+    $("statAvg").textContent = "—";
+    $("statMastered").textContent = "0 / 10";
+  }
+
+  $("chaptersGrid").innerHTML = CHAPTERS.map((ch, i) => `
+    <button type="button" onclick="quickChapterQuiz('${ch}')" class="text-right p-3.5 rounded-2xl bg-slate-50 hover:bg-blue-50 border border-slate-200/80 hover:border-blue-300 transition">
+      <div class="text-[11px] font-extrabold text-blue-700">المحور ${i + 1}</div>
+      <div class="text-sm font-extrabold text-slate-900 mt-0.5">${ch}</div>
+    </button>
+  `).join("");
+}
+
+function quickChapterQuiz(chapter) {
+  $("setupType").value = "all";
+  $("setupChapter").value = chapter;
+  $("setupCount").value = "all";
+  updateAvailableCount();
+  startQuiz();
+}
+
+function renderHistory() {
+  const list = loadHistory();
+  const el = $("historyList");
+  if (!list.length) {
+    el.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-slate-500 font-bold border border-slate-200">لا توجد محاولات بعد — ابدأ أول اختبار!</div>`;
+    return;
+  }
+  el.innerHTML = list.map(item => `
+    <div class="bg-white rounded-2xl p-4 border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div class="font-extrabold text-slate-900">${item.earned} / ${item.total} (${item.pct}%) — ${item.grade}</div>
+        <div class="text-xs text-slate-500 mt-0.5">${item.date}</div>
+      </div>
+      <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-blue-50 text-blue-700">محاور متقنة: ${item.masteredChapters || 0}/10</span>
+    </div>
+  `).join("");
+}
+
+function renderSummary() {
+  const term = normalizeArabic($("summarySearch")?.value || "");
+  const filtered = SUMMARY_NOTES.filter(n => !term || normalizeArabic(n.chapter + " " + n.title + " " + n.body).includes(term));
+  $("summaryList").innerHTML = filtered.length ? filtered.map(n => `
+    <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-1.5">
+      <div class="text-xs font-extrabold text-blue-700">${n.chapter}</div>
+      <div class="font-extrabold text-slate-900">${n.title}</div>
+      <div class="text-xs sm:text-sm text-slate-600 leading-relaxed">${n.body}</div>
+    </div>
+  `).join("") : `<div class="col-span-full text-center text-slate-500 font-bold py-6">لا توجد نتائج مطابقة للبحث.</div>`;
+}
+
+function downloadOfflineApp() {
+  try {
+    const html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+    const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "business-admin-review-amr.html";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast("تم بدء تحميل البرنامج (HTML).");
+  } catch {
+    showToast("تعذر التحميل المباشر من هذا المتصفح.");
+  }
+}
+
+// =========================================================================
+// 9) التهيئة الأولية
+// =========================================================================
+populateSetupChapters();
+updateAvailableCount();
+renderDashboard();
+navigateApp("dashboard");
+</script>
+</body>
+</html>
