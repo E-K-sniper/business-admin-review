@@ -341,41 +341,33 @@ const SoundFX = (() => {
 
   // كل الأصوات شخصيات مصرية مضحكة من TikTok — مقسمة في مجلدات
   const CORRECT = [
-    "sounds/correct/egy_kyro_wow.mp3", "sounds/correct/egy_w-llh-ydktwr-dh-lly-hsl.mp3",
-    "sounds/correct/egy_hw-dh-lly-hsl-ydktwr.mp3", "sounds/correct/egy_hl-y-klb.mp3",
-    "sounds/correct/egy_llh-y-bldn.mp3", "sounds/correct/egy_sbh-lkhyr-y-wldy.mp3",
-    "sounds/correct/egy_w-y-hmyyyd.mp3", "sounds/correct/egy_shklh-frjt-y-m-lm.mp3",
-    "sounds/correct/egy_yh-hkyt-fnws.mp3", "sounds/correct/egy_hbyby-y-qlby.mp3",
-    "sounds/open/egy_tshow_hey.mp3"
+    "sounds/correct/egy_hbyby-y-qlby.mp3", "sounds/correct/egy_hl-ms-lyky-y-sfr.mp3",
+    "sounds/correct/egy_hl-y-klb.mp3", "sounds/correct/egy_hw-dh-lly-hsl-ydktwr.mp3",
+    "sounds/correct/egy_ibn_alleb.mp3", "sounds/correct/egy_kyro_wow.mp3",
+    "sounds/correct/egy_llh-y-bldn.mp3", "sounds/correct/egy_m-lmkm-wsl.mp3",
+    "sounds/correct/egy_msh-hklmk-shn-n-lly-m-lmk.mp3", "sounds/correct/egy_shklh-frjt-y-m-lm.mp3",
+    "sounds/correct/egy_w-llh-ydktwr-dh-lly-hsl.mp3", "sounds/correct/egy_yh-hkyt-fnws.mp3"
   ];
-  // أصوات الإجابة الخاطئة — سخرية/إحباط مضحك
+  // أصوات الإجابة الخاطئة
   const WRONG = [
-    "sounds/wrong/egy_ibn_alleb.mp3", "sounds/wrong/egy_ynhr-r-y-jm.mp3",
-    "sounds/wrong/egy_m-lmkm-wsl.mp3", "sounds/wrong/egy_msh-hklmk-shn-n-lly-m-lmk.mp3",
-    "sounds/wrong/egy_m_fixed_x4iCt64.mp3", "sounds/wrong/egy_ybsh-lslk-hyfrq.mp3",
-    "sounds/wrong/egy_fanane.mp3", "sounds/wrong/egy_yh-lqrf-dh-y-jd-n.mp3",
-    "sounds/wrong/egy_nt-khsrn-kl-hjh_22YG8gk.mp3", "sounds/wrong/egy_y-yny-lyk-nt-msh-fhm-y-hj.mp3",
-    "sounds/wrong/egy_hl-ms-lyky-y-sfr.mp3", "sounds/wrong/egy_y-slm-wy-hbyby-lmhqq-kwnn.mp3",
-    "sounds/wrong/egy_y-hbyby-lmhqq-kwnn.mp3"
+    "sounds/wrong/egy_m_fixed_x4iCt64.mp3", "sounds/wrong/egy_nt-khsrn-kl-hjh_22YG8gk.mp3",
+    "sounds/wrong/egy_y-yny-lyk-nt-msh-fhm-y-hj.mp3", "sounds/wrong/egy_ybsh-lslk-hyfrq.mp3",
+    "sounds/wrong/egy_yh-lqrf-dh-y-jd-n.mp3", "sounds/wrong/egy_ynhr-r-y-jm.mp3"
   ];
   // صوت فتح الموقع
   const OPEN = [
-    "sounds/open/egy_egtv_welcome.mp3", "sounds/open/egy_egtv_intro.mp3",
-    "sounds/open/egy_arabic_meme.mp3", "sounds/open/egy_tshow_hey.mp3",
-    "sounds/open/egy_mshyn-fyh-y-wldyk.mp3"
+    "sounds/open/egy_sbh-lkhyr-y-wldy.mp3"
   ];
   // احتفال بالنهاية
   const CHEER = [
-    "sounds/surprise/egy_tiktok_song.mp3", "sounds/correct/egy_kyro_wow.mp3",
-    "sounds/correct/egy_w-llh-ydktwr-dh-lly-hsl.mp3", "sounds/surprise/egy_hy-zrybh-y-hbyby.mp3",
+    "sounds/surprise/egy_tiktok_song.mp3", "sounds/surprise/egy_hy-zrybh-y-hbyby.mp3",
     "sounds/surprise/egy_4eyes.mp3", "sounds/surprise/egy_fool.mp3",
-    "sounds/correct/egy_sbh-lkhyr-y-wldy.mp3"
+    "sounds/surprise/egy_shw-hdh-y-mhmd-slh.mp3", "sounds/surprise/egy_y-y-m-lshgln-dy-btlnh.mp3",
+    "sounds/correct/egy_kyro_wow.mp3", "sounds/correct/egy_w-llh-ydktwr-dh-lly-hsl.mp3"
   ];
   // مفاجآت عشوائية — كل الأصوات
   const SURPRISE = [
-    ...CORRECT, ...WRONG, ...OPEN, ...CHEER,
-    "sounds/surprise/egy_shw-hdh-y-mhmd-slh.mp3",
-    "sounds/surprise/egy_y-y-m-lshgln-dy-btlnh.mp3"
+    ...CORRECT, ...WRONG, ...OPEN, ...CHEER
   ];
 
   let current = null;
