@@ -337,24 +337,61 @@
 // 0) الأصوات
 // =========================================================================
 const SoundFX = (() => {
-  let ctx = null;
-  function ac() {
-    if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
-    if (ctx.state === "suspended") ctx.resume();
-    return ctx;
+  const CORRECT = [
+    "sounds/correct.mp3", "sounds/applause_laugh.mp3", "sounds/crowd_laugh.mp3",
+    "sounds/voice_laugh.mp3", "sounds/creature_laugh.mp3", "sounds/giggling.mp3",
+    "sounds/toy_whistle.mp3", "sounds/clown_horn.mp3", "sounds/bonus_win.mp3",
+    "sounds/tada.wav", "sounds/clap.wav"
+  ];
+  const WRONG = [
+    "sounds/wrong.mp3", "sounds/sad_trombone.mp3", "sounds/failure_piano.mp3",
+    "sounds/sad_horn.mp3", "sounds/musical_gameover.mp3", "sounds/fail_low.mp3",
+    "sounds/failing_scream.mp3", "sounds/cartoon_splat.mp3", "sounds/trombone_disappoint.mp3",
+    "sounds/trombone.wav", "sounds/boing.wav"
+  ];
+  const OPEN = [
+    "sounds/open.mp3", "sounds/happy_countdown.mp3", "sounds/rimshot.wav",
+    "sounds/slide.wav", "sounds/scratch.wav", "sounds/pop.wav"
+  ];
+  const cache = {};
+  function audio(src) {
+    if (!cache[src]) {
+      const a = new Audio(src);
+      a.volume = 0.8;
+      cache[src] = a;
+    }
+    return cache[src];
   }
   function play(src) {
     try {
-      const a = new Audio(src);
-      a.volume = 0.7;
+      const a = audio(src);
+      a.currentTime = 0;
       a.play().catch(() => {});
     } catch {}
   }
+  function playRandom(list) {
+    play(list[Math.floor(Math.random() * list.length)]);
+  }
   return {
-    open() { play("sounds/open.mp3"); },
-    correct() { play("sounds/correct.mp3"); },
-    wrong() { play("sounds/wrong.mp3"); }
+    correct() { playRandom(CORRECT); },
+    wrong() { playRandom(WRONG); },
+    surprise() { playRandom(CORRECT.concat(WRONG)); },
+    open() { playRandom(OPEN); }
   };
+})();
+
+// صوت ترحيبي عند أول تفاعل مع الصفحة (المتصفحات تمنع التشغيل التلقائي)
+(function welcomeSound() {
+  let played = false;
+  function trigger() {
+    if (played) return;
+    played = true;
+    SoundFX.open();
+    window.removeEventListener("pointerdown", trigger);
+    window.removeEventListener("keydown", trigger);
+  }
+  window.addEventListener("pointerdown", trigger);
+  window.addEventListener("keydown", trigger);
 })();
 
 // =========================================================================
@@ -732,6 +769,7 @@ function clearHistory() {
 // 3) التنقل
 // =========================================================================
 function navigateApp(view) {
+  SoundFX.surprise();
   ["dashboard", "setup", "quiz", "result", "history", "summary"].forEach(v => {
     $("view-" + v).classList.toggle("hidden", v !== view);
   });
@@ -1088,7 +1126,9 @@ function finishQuiz() {
     masteredChapters
   });
 
-  if (pct >= 75) SoundFX.correct(); else if (pct > 0) SoundFX.wrong();
+  if (pct >= 85) { SoundFX.correct(); setTimeout(() => SoundFX.surprise(), 700); }
+  else if (pct >= 50) SoundFX.correct();
+  else if (pct > 0) SoundFX.wrong();
   renderReviewList();
   navigateApp("result");
 }
@@ -1214,35 +1254,8 @@ function downloadOfflineApp() {
 }
 
 // =========================================================================
-// 9) التهيئة الأولية + صوت الافتتاح
+// 9) التهيئة الأولية
 // =========================================================================
-let _openSoundPlayed = false;
-function markOpenPlayed() {
-  _openSoundPlayed = true;
-  ["pointerdown", "keydown", "touchstart"].forEach(ev =>
-    window.removeEventListener(ev, playOpenSound)
-  );
-}
-// المتصفحات قد تمنع الصوت التلقائي قبل أول تفاعل — نحاول فورًا ونكرر عند أول لمسة/نقرة
-try {
-  const a = new Audio("sounds/open.mp3");
-  a.volume = 0.7;
-  const p = a.play();
-  if (p && p.then) p.then(markOpenPlayed).catch(() => {});
-} catch {}
-function playOpenSound() {
-  if (_openSoundPlayed) return;
-  try {
-    const a = new Audio("sounds/open.mp3");
-    a.volume = 0.7;
-    const p = a.play();
-    if (p && p.then) p.then(markOpenPlayed).catch(() => {});
-  } catch {}
-}
-["pointerdown", "keydown", "touchstart"].forEach(ev =>
-  window.addEventListener(ev, playOpenSound, { passive: true })
-);
-
 populateSetupChapters();
 updateAvailableCount();
 renderDashboard();
