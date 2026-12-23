@@ -339,29 +339,37 @@
 const SoundFX = (() => {
   const pick = arr => arr[Math.floor(Math.random() * arr.length)];
 
-  // أصوات الإجابة الصحيحة — متنوعة + شخصيات مصرية
+  // كل الأصوات شخصيات مصرية مضحكة من TikTok
+  // أصوات الإجابة الصحيحة
   const CORRECT = [
-    "sounds/correct.mp3", "sounds/clap.wav", "sounds/tada.wav", "sounds/pop.wav",
-    "sounds/egy_4eyes.mp3", "sounds/egy_kyro_wow.mp3", "sounds/egy_ibn_alleb.mp3", "sounds/egy_arabic_meme.mp3"
+    "sounds/egy_kyro_wow.mp3", "sounds/egy_tiktok_song.mp3",
+    "sounds/egy_shklh-frjt-y-m-lm.mp3", "sounds/egy_yh-hkyt-fnws.mp3",
+    "sounds/egy_arabic_meme.mp3"
   ];
-  // أصوات الإجابة الخاطئة — مضحكة + شخصيات مصرية
+  // أصوات الإجابة الخاطئة
   const WRONG = [
-    "sounds/wrong.mp3", "sounds/sad_trombone.mp3", "sounds/sad_horn.mp3",
-    "sounds/clown_horn.mp3", "sounds/trombone_disappoint.mp3", "sounds/fail_low.mp3",
-    "sounds/cartoon_splat.mp3", "sounds/scratch.wav", "sounds/musical_gameover.mp3"
+    "sounds/egy_ibn_alleb.mp3", "sounds/egy_ynhr-r-y-jm.mp3",
+    "sounds/egy_m-lmkm-wsl.mp3", "sounds/egy_msh-hklmk-shn-n-lly-m-lmk.mp3",
+    "sounds/egy_m_fixed_x4iCt64.mp3", "sounds/egy_ybsh-lslk-hyfrq.mp3",
+    "sounds/egy_fanane.mp3"
   ];
   // صوت فتح الموقع
-  const OPEN = ["sounds/open.mp3", "sounds/egy_egtv_welcome.mp3", "sounds/egy_egtv_intro.mp3"];
+  const OPEN = [
+    "sounds/egy_egtv_welcome.mp3", "sounds/egy_egtv_intro.mp3",
+    "sounds/egy_arabic_meme.mp3", "sounds/egy_tshow_hey.mp3"
+  ];
   // احتفال بالنهاية
   const CHEER = [
-    "sounds/applause_laugh.mp3", "sounds/crowd_laugh.mp3", "sounds/bonus_win.mp3",
-    "sounds/happy_countdown.mp3", "sounds/voice_laugh.mp3", "sounds/egy_tiktok_song.mp3"
+    "sounds/egy_tiktok_song.mp3", "sounds/egy_kyro_wow.mp3",
+    "sounds/egy_shklh-frjt-y-m-lm.mp3", "sounds/egy_4eyes.mp3",
+    "sounds/egy_fool.mp3"
   ];
   // مفاجآت عشوائية
   const SURPRISE = [
-    "sounds/boing.wav", "sounds/slide.wav", "sounds/rimshot.wav",
-    "sounds/creature_laugh.mp3", "sounds/giggling.mp3", "sounds/toy_whistle.mp3",
-    "sounds/cartoon_splat.mp3", "sounds/failure_piano.mp3"
+    "sounds/egy_4eyes.mp3", "sounds/egy_fool.mp3", "sounds/egy_fanane.mp3",
+    "sounds/egy_tshow_hey.mp3", "sounds/egy_ibn_alleb.mp3",
+    "sounds/egy_ynhr-r-y-jm.mp3", "sounds/egy_yh-hkyt-fnws.mp3",
+    "sounds/egy_m-lmkm-wsl.mp3", "sounds/egy_ybsh-lslk-hyfrq.mp3"
   ];
 
   function play(src, vol = 0.7) {
@@ -1049,7 +1057,7 @@ function goToQuestion(idx) {
   state.currentIndex = idx;
   renderQuestion();
   renderPalette();
-  SoundFX.surprise(0.08);
+  SoundFX.surprise(0.15);
 }
 function prevQuestion() {
   if (state.currentIndex > 0) goToQuestion(state.currentIndex - 1);
