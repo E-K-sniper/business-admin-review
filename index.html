@@ -351,6 +351,7 @@ const SoundFX = (() => {
     } catch {}
   }
   return {
+    open() { play("sounds/open.mp3"); },
     correct() { play("sounds/correct.mp3"); },
     wrong() { play("sounds/wrong.mp3"); }
   };
@@ -1213,8 +1214,35 @@ function downloadOfflineApp() {
 }
 
 // =========================================================================
-// 9) التهيئة الأولية
+// 9) التهيئة الأولية + صوت الافتتاح
 // =========================================================================
+let _openSoundPlayed = false;
+function markOpenPlayed() {
+  _openSoundPlayed = true;
+  ["pointerdown", "keydown", "touchstart"].forEach(ev =>
+    window.removeEventListener(ev, playOpenSound)
+  );
+}
+// المتصفحات قد تمنع الصوت التلقائي قبل أول تفاعل — نحاول فورًا ونكرر عند أول لمسة/نقرة
+try {
+  const a = new Audio("sounds/open.mp3");
+  a.volume = 0.7;
+  const p = a.play();
+  if (p && p.then) p.then(markOpenPlayed).catch(() => {});
+} catch {}
+function playOpenSound() {
+  if (_openSoundPlayed) return;
+  try {
+    const a = new Audio("sounds/open.mp3");
+    a.volume = 0.7;
+    const p = a.play();
+    if (p && p.then) p.then(markOpenPlayed).catch(() => {});
+  } catch {}
+}
+["pointerdown", "keydown", "touchstart"].forEach(ev =>
+  window.addEventListener(ev, playOpenSound, { passive: true })
+);
+
 populateSetupChapters();
 updateAvailableCount();
 renderDashboard();
