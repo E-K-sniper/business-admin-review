@@ -337,61 +337,57 @@
 // 0) الأصوات
 // =========================================================================
 const SoundFX = (() => {
+  const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+
+  // أصوات الإجابة الصحيحة — متنوعة + شخصيات مصرية
   const CORRECT = [
-    "sounds/correct.mp3", "sounds/applause_laugh.mp3", "sounds/crowd_laugh.mp3",
-    "sounds/voice_laugh.mp3", "sounds/creature_laugh.mp3", "sounds/giggling.mp3",
-    "sounds/toy_whistle.mp3", "sounds/clown_horn.mp3", "sounds/bonus_win.mp3",
-    "sounds/tada.wav", "sounds/clap.wav"
+    "sounds/correct.mp3", "sounds/clap.wav", "sounds/tada.wav", "sounds/pop.wav",
+    "sounds/egy_4eyes.mp3", "sounds/egy_kyro_wow.mp3", "sounds/egy_ibn_alleb.mp3", "sounds/egy_arabic_meme.mp3"
   ];
+  // أصوات الإجابة الخاطئة — مضحكة + شخصيات مصرية
   const WRONG = [
-    "sounds/wrong.mp3", "sounds/sad_trombone.mp3", "sounds/failure_piano.mp3",
-    "sounds/sad_horn.mp3", "sounds/musical_gameover.mp3", "sounds/fail_low.mp3",
-    "sounds/failing_scream.mp3", "sounds/cartoon_splat.mp3", "sounds/trombone_disappoint.mp3",
-    "sounds/trombone.wav", "sounds/boing.wav"
+    "sounds/wrong.mp3", "sounds/sad_trombone.mp3", "sounds/sad_horn.mp3",
+    "sounds/clown_horn.mp3", "sounds/trombone_disappoint.mp3", "sounds/fail_low.mp3",
+    "sounds/cartoon_splat.mp3", "sounds/scratch.wav", "sounds/musical_gameover.mp3"
   ];
-  const OPEN = [
-    "sounds/open.mp3", "sounds/happy_countdown.mp3", "sounds/rimshot.wav",
-    "sounds/slide.wav", "sounds/scratch.wav", "sounds/pop.wav"
+  // صوت فتح الموقع
+  const OPEN = ["sounds/open.mp3", "sounds/egy_egtv_welcome.mp3", "sounds/egy_egtv_intro.mp3"];
+  // احتفال بالنهاية
+  const CHEER = [
+    "sounds/applause_laugh.mp3", "sounds/crowd_laugh.mp3", "sounds/bonus_win.mp3",
+    "sounds/happy_countdown.mp3", "sounds/voice_laugh.mp3", "sounds/egy_tiktok_song.mp3"
   ];
-  const cache = {};
-  function audio(src) {
-    if (!cache[src]) {
-      const a = new Audio(src);
-      a.volume = 0.8;
-      cache[src] = a;
-    }
-    return cache[src];
-  }
-  function play(src) {
+  // مفاجآت عشوائية
+  const SURPRISE = [
+    "sounds/boing.wav", "sounds/slide.wav", "sounds/rimshot.wav",
+    "sounds/creature_laugh.mp3", "sounds/giggling.mp3", "sounds/toy_whistle.mp3",
+    "sounds/cartoon_splat.mp3", "sounds/failure_piano.mp3"
+  ];
+
+  function play(src, vol = 0.7) {
     try {
-      const a = audio(src);
-      a.currentTime = 0;
+      const a = new Audio(src);
+      a.volume = vol;
       a.play().catch(() => {});
     } catch {}
   }
-  function playRandom(list) {
-    play(list[Math.floor(Math.random() * list.length)]);
-  }
-  return {
-    correct() { playRandom(CORRECT); },
-    wrong() { playRandom(WRONG); },
-    surprise() { playRandom(CORRECT.concat(WRONG)); },
-    open() { playRandom(OPEN); }
-  };
-})();
 
-// صوت ترحيبي عند أول تفاعل مع الصفحة (المتصفحات تمنع التشغيل التلقائي)
-(function welcomeSound() {
-  let played = false;
-  function trigger() {
-    if (played) return;
-    played = true;
-    SoundFX.open();
-    window.removeEventListener("pointerdown", trigger);
-    window.removeEventListener("keydown", trigger);
+  let opened = false;
+  function unlock() {
+    if (opened) return;
+    opened = true;
+    play(pick(OPEN), 0.8);
   }
-  window.addEventListener("pointerdown", trigger);
-  window.addEventListener("keydown", trigger);
+  document.addEventListener("pointerdown", unlock, { once: true });
+  document.addEventListener("keydown", unlock, { once: true });
+
+  return {
+    correct() { play(pick(CORRECT)); },
+    wrong() { play(pick(WRONG)); },
+    cheer() { play(pick(CHEER), 0.9); },
+    surprise(chance = 0.07) { if (Math.random() < chance) play(pick(SURPRISE), 0.45); },
+    unlock
+  };
 })();
 
 // =========================================================================
@@ -769,7 +765,6 @@ function clearHistory() {
 // 3) التنقل
 // =========================================================================
 function navigateApp(view) {
-  SoundFX.surprise();
   ["dashboard", "setup", "quiz", "result", "history", "summary"].forEach(v => {
     $("view-" + v).classList.toggle("hidden", v !== view);
   });
@@ -842,6 +837,7 @@ function startQuiz(presetQuestions) {
   navigateApp("quiz");
   renderQuestion();
   renderPalette();
+  SoundFX.surprise(0.5);
 }
 
 // =========================================================================
@@ -1053,6 +1049,7 @@ function goToQuestion(idx) {
   state.currentIndex = idx;
   renderQuestion();
   renderPalette();
+  SoundFX.surprise(0.08);
 }
 function prevQuestion() {
   if (state.currentIndex > 0) goToQuestion(state.currentIndex - 1);
@@ -1126,9 +1123,7 @@ function finishQuiz() {
     masteredChapters
   });
 
-  if (pct >= 85) { SoundFX.correct(); setTimeout(() => SoundFX.surprise(), 700); }
-  else if (pct >= 50) SoundFX.correct();
-  else if (pct > 0) SoundFX.wrong();
+  if (pct >= 75) SoundFX.cheer(); else if (pct > 0) SoundFX.wrong();
   renderReviewList();
   navigateApp("result");
 }
